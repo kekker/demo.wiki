@@ -130,7 +130,7 @@
 
 Пример вызова:
 
-`curl -X POST "http://democlient2.kekker.com/api/deals/setstatus" -H "accept: text/plain"  -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz" -H "Content-Type: application/json-patch+json" -d "{ \"dealUid\":\"4675ae9b-a90b-4d56-bff2-7d2a981edf01\", \"status\":\"Status2__\", \"remark\":\"Status changed to Status2 by CLIENT2\", \"parameters\": [{\"key\":\"DocNumber\",\"value\":"20022"}, {\"key\":\"PaymentDate\",\"value\":\"15.03.2020\"}]}"`
+`curl -X POST "http://democlient2.kekker.com/api/deals/setstatus" -H "accept: text/plain"  -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz" -H "Content-Type: application/json-patch+json" -d "{ \"dealUid\":\"4675ae9b-a90b-4d56-bff2-7d2a981edf01\", \"status\":\"Status2__\", \"remark\":\"Status changed to Status2 by CLIENT2\", \"parameters\": [{\"key\":\"DocSumma\",\"value\":"20022"}, {\"key\":\"PaymentDate\",\"value\":\"15.03.2020\"}]}"`
 
 Если всё хорошо - ответ пустой.
 
@@ -145,7 +145,7 @@
 
 Пример ответа (обращаем внимание на изменение поля **status** и коллекции **parameters** и **history**):
 
-{"id":8,"uid":"4675ae9b-a90b-4d56-bff2-7d2a981edf01","kind":"DemoDeal1","status":"Status2__","remark":"Status changed to Status2 by CLIENT2","parameters":[{"key":"DocNumber","value":"20022"},{"key":"DocDate","value":"11.02.2020"},{"key":"DocSumma","value":"10000"},{"key":"PaymentDate","value":"15.03.2020"}],"parties":[{"key":"CLIENT1","role":"Role1"},{"key":"CLIENT2","role":"Role2"}],"files":[],"history":[{"status":"$Unathorised","party":{"key":"CLIENT1","role":"Role1"}},{"status":"$Initiated","party":{"key":"CLIENT1","role":"Role1"}},{"status":"Status1__","party":{"key":"CLIENT1","role":"Role1"}},{"status":"Status2__","party":{"key":"CLIENT2","role":"Role2"}}],"statusMap":[{"status":"*","statusNext":"Status1__","role":"Role1"},{"status":"Status1__.1","statusNext":"Status2__","role":"Role2"},{"status":"Status1__.2","statusNext":"Status3__","role":"Role2"}]}
+{"id":8,"uid":"4675ae9b-a90b-4d56-bff2-7d2a981edf01","kind":"DemoDeal1","status":"Status2__","remark":"Status changed to Status2 by CLIENT2","parameters":[{"key":"DocNumber","value":"1"},{"key":"DocDate","value":"11.02.2020"},{"key":"DocSumma","value":"20022"},{"key":"PaymentDate","value":"15.03.2020"}],"parties":[{"key":"CLIENT1","role":"Role1"},{"key":"CLIENT2","role":"Role2"}],"files":[],"history":[{"status":"$Unathorised","party":{"key":"CLIENT1","role":"Role1"}},{"status":"$Initiated","party":{"key":"CLIENT1","role":"Role1"}},{"status":"Status1__","party":{"key":"CLIENT1","role":"Role1"}},{"status":"Status2__","party":{"key":"CLIENT2","role":"Role2"}}],"statusMap":[{"status":"*","statusNext":"Status1__","role":"Role1"},{"status":"Status1__.1","statusNext":"Status2__","role":"Role2"},{"status":"Status1__.2","statusNext":"Status3__","role":"Role2"}]}
 
 ## 7. На узле PrivEth-1 переключаем статус сделки в Closed
 Используется вызов POST-метода **/api/deals/setstatus**. В качестве данных запроса указывается json-спецификация сделки, в нашем случае:
