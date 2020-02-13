@@ -8,7 +8,7 @@
 
 Сценарий заключается в последовательном исполнении следующих шагов:
 1. На узле PrivEth-1 создается сделка с атрибутами DocNumber=..., DocDate=..., DocSumma=...
-2. Убеждаемся в приходе изменения сделки на узлы PrivEth-1, PrivEth-2, PrivEth-3
+2. Убеждаемся в приходе сделки на узлы PrivEth-1, PrivEth-2, PrivEth-3
 3. На узле PrivEth-1 переключаем статус сделки в Status1
 4. Убеждаемся в приходе изменения сделки на узлы PrivEth-1, PrivEth-2, PrivEth-3
 5. На узле PrivEth-2 переключаем статус сделки в Status2 и добавляем атрибут PaymentDate=...
@@ -67,7 +67,7 @@
 
 Если всё хорошо - ответ пустой.
 
-## 2. Убеждаемся в приходе изменения сделки на узлы PrivEth-1, PrivEth-2, PrivEth-3
+## 2. Убеждаемся в приходе сделки на узлы PrivEth-1, PrivEth-2, PrivEth-3
 Используется вызов GET-метода **/api/deals/{UID}**. Где {UID} - идентификатор нашей сделки
 
 Пример вызовов (отличие в URL узла):
@@ -75,11 +75,11 @@
 `curl -X GET "http://democlient1.kekker.com/api/deals/4675ae9b-a90b-4d56-bff2-7d2a981edf01" -H "accept: text/plain" -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz"`
 
 `curl -X GET "http://democlient2.kekker.com/api/deals/4675ae9b-a90b-4d56-bff2-7d2a981edf01" -H "accept: text/plain" -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz"`
-Пример вызова:
 
 `curl -X GET "http://democlient3.kekker.com/api/deals/4675ae9b-a90b-4d56-bff2-7d2a981edf01" -H "accept: text/plain" -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz"`
 
 Пример ответа (полная расшифровка ответа дается в ..., в данном случае нас интересуют поля **kind**, **status** и коллекция **parameters**):
+
 {"id":8,"uid":"4675ae9b-a90b-4d56-bff2-7d2a981edf01","kind":"DemoDeal1","status":"$Initiated","remark":"","parameters":[{"key":"DocNumber","value":"1"},{"key":"DocDate","value":"11.02.2020"},{"key":"DocSumma","value":"10000"}],"parties":[{"key":"CLIENT1","role":"Role1"},{"key":"CLIENT2","role":"Role2"}],"files":[],"history":[{"status":"$Unathorised","party":{"key":"CLIENT1","role":"Role1"}},{"status":"$Initiated","party":{"key":"CLIENT1","role":"Role1"}}],"statusMap":[{"status":"*","statusNext":"Status1__","role":"Role1"},{"status":"Status1__.1","statusNext":"Status2__","role":"Role2"},{"status":"Status1__.2","statusNext":"Status3__","role":"Role2"}]}
 
 ## 3. На узле PrivEth-1 переключаем статус сделки в Status1
@@ -92,5 +92,23 @@
 }
 
 Пример вызова:
-curl -X POST "http://democlient1.kekker.com/api/deals/setstatus" -H "accept: text/plain"  -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz" -H "Content-Type: application/json-patch+json" -d "{ \"dealUid\": \"[UID]\", \"status\": \"Status1__\", \"remark\": \"Status changed to Status1__ by CLIENT1\", \"parameters\": [ { \"key\": \"param2\", \"value\": \"value2\" } ]}"
+
+`curl -X POST "http://democlient1.kekker.com/api/deals/setstatus" -H "accept: text/plain"  -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz" -H "Content-Type: application/json-patch+json" -d "{ \"dealUid\":\"4675ae9b-a90b-4d56-bff2-7d2a981edf01\", \"status\":\"Status1__\", \"remark\":\"Status changed to Status1 by CLIENT1\", \"parameters\": []}"`
+
+Если всё хорошо - ответ пустой.
+
+## 4. Убеждаемся в приходе изменения сделки на узлы PrivEth-1, PrivEth-2, PrivEth-3
+Используется вызов GET-метода **/api/deals/{UID}**. Где {UID} - идентификатор нашей сделки
+
+Пример вызовов (отличие в URL узла):
+
+`curl -X GET "http://democlient1.kekker.com/api/deals/4675ae9b-a90b-4d56-bff2-7d2a981edf01" -H "accept: text/plain" -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz"`
+
+`curl -X GET "http://democlient2.kekker.com/api/deals/4675ae9b-a90b-4d56-bff2-7d2a981edf01" -H "accept: text/plain" -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz"`
+
+`curl -X GET "http://democlient3.kekker.com/api/deals/4675ae9b-a90b-4d56-bff2-7d2a981edf01" -H "accept: text/plain" -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz"`
+
+Пример ответа (обращаем внимание на изменение поля **status** и коллекцию **history**, которая содержит историю изменения состояния сделки):
+
+{"id":8,"uid":"4675ae9b-a90b-4d56-bff2-7d2a981edf01","kind":"DemoDeal1","status":"Status1__","remark":"Status changed to Status1 by CLIENT1","parameters":[{"key":"DocNumber","value":"1"},{"key":"DocDate","value":"11.02.2020"},{"key":"DocSumma","value":"10000"}],"parties":[{"key":"CLIENT1","role":"Role1"},{"key":"CLIENT2","role":"Role2"}],"files":[],"history":[{"status":"$Unathorised","party":{"key":"CLIENT1","role":"Role1"}},{"status":"$Initiated","party":{"key":"CLIENT1","role":"Role1"}},{"status":"Status1__","party":{"key":"CLIENT1","role":"Role1"}}],"statusMap":[{"status":"*","statusNext":"Status1__","role":"Role1"},{"status":"Status1__.1","statusNext":"Status2__","role":"Role2"},{"status":"Status1__.2","statusNext":"Status3__","role":"Role2"}]}
 
