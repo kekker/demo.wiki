@@ -40,6 +40,11 @@
 В примерах запросов используется персональный идентификатор **Demo**.
 
 ## 1. Client1 создает сделку с атрибутами DocNumber, DocDate, DocSumma
+
+Создание сделки состоит из следующих шагов:
+* Получение идентификатора сделки
+* Собственно создание сделки
+
 ### Получение идентификатора сделки
 Используется вызов GET-метода /api/uid. Метод возвращает GUID, который может быть однократно использован для создания сделки
 
@@ -52,15 +57,17 @@ curl -X GET "http://democlient1.kekker.com/api/uid" -H "accept: text/plain" -H "
 "4675ae9b-a90b-4d56-bff2-7d2a981edf01"
 
 ### Создание сделки
-Используется вызов POST-метода /api/deals/. В качестве данных запроса указывается json-спецификация сделки, в нашем случае: { "dealUid": "[UID]", "kind": "DemoAdvanced", "parties": [ { "key": "CLIENT1", "role": "Role1" }, { "key": "ClIENT2", "role": "Role2" }, { "key": "ClIENT3", "role": "Role3" } ], "parameters": [ { "key": "DocNumber", "value": "1" }, { "key": "DocDate", "value": "11.02.2020" }, { "key": "DocSumma", "value": "10000" } ], "parentDealUid": null }
+Используется вызов POST-метода /api/deals/. В качестве данных запроса указывается json-спецификация сделки, в нашем случае: { "dealUid": "[UID]", "kind": "AdvancedDeal", "parties": [ { "key": "CLIENT1", "role": "Role1" }, { "key": "ClIENT2", "role": "Role2" }, { "key": "ClIENT3", "role": "Role3" } ], "parameters": [ { "key": "DocNumber", "value": "Advanced-1" }, { "key": "DocDate", "value": "15.02.2020" }, { "key": "DocSumma", "value": "10000" } ], "parentDealUid": null }
 
 Пример вызова:
 
-curl -X POST "http://democlient1.kekker.com/api/deals" -H "accept: text/plain" -H "Content-Type: application/json-patch+json" -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz" -d "{ \"dealUid\": \"4675ae9b-a90b-4d56-bff2-7d2a981edf01\", \"kind\": \"DemoDeal1\", \"parties\": [ { \"key\": \"CLIENT1\", \"role\": \"Role1\" } ,{ \"key\": \"CLIENT2\", \"role\": \"Role2\" } ], \"parameters\": [ { \"key\": \"DocNumber\", \"value\": \"1\" },{ \"key\": \"DocDate\", \"value\": \"11.02.2020\" },{ \"key\": \"DocSumma\", \"value\": \"10000\" } ], \"parentDealUid\": null}"
+curl -X POST "http://democlient1.kekker.com/api/deals" -H "accept: text/plain" -H "Content-Type: application/json-patch+json" -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz" -d "{ \"dealUid\": \"4675ae9b-a90b-4d56-bff2-7d2a981edf01\", \"kind\": \"AdvancedDeal\", \"parties\": [ { \"key\": \"CLIENT1\", \"role\": \"Role1\" }, { \"key\": \"CLIENT2\", \"role\": \"Role2\" }, { \"key\": \"CLIENT3\", \"role\": \"Role3\" } ], \"parameters\": [ { \"key\": \"DocNumber\", \"value\": \"Advanced-1\" }, { \"key\": \"DocDate\", \"value\": \"15.02.2020\" },{ \"key\": \"DocSumma\", \"value\": \"10000\" } ], \"parentDealUid\": null}"
 
 Если всё хорошо - ответ пустой.
 
 ## 2. Client1 переключает статус сделки в Status-1 с приложением файла Status-1-1.dat
+
+
 ## 3. Убеждаемся в приходе изменения сделки и файлов на узлы Client1, Client2, Client3
 ## 4. Client2 переключает статус сделки в Status-2 с приложением файла Status-2-1.dat и Status-2-2.dat
 ## 5. Убеждаемся в приходе изменения сделки и файлов на узлы Client1, Client2, Client3
