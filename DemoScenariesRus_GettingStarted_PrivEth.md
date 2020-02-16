@@ -73,7 +73,7 @@
 Если всё хорошо - ответ пустой.
 
 ## 2. На узле PrivEth-1 переключаем статус сделки в Status1
-Используется вызов POST-метода **/api/deals/setstatus**. В качестве данных запроса указывается json-спецификация сделки, в нашем случае:
+Используется вызов POST-метода **/api/deals/setstatus**. В качестве данных запроса указывается json-спецификация нового состояния сделки, в нашем случае:
 {
   "dealUid": "[UID]",
   "status": "Status1__",
@@ -110,7 +110,7 @@
 
 ## 4. На узле PrivEth-2 переключаем статус сделки в Status2, добавляем атрибут PaymentDate и изменяем атрибут DocSumma
 
-Используется вызов POST-метода **/api/deals/setstatus**. В качестве данных запроса указывается json-спецификация сделки, в нашем случае:
+Используется вызов POST-метода **/api/deals/setstatus**. В качестве данных запроса указывается json-спецификация нового состояния сделки, в нашем случае:
 {
   "dealUid": "[UID]",
   "status": "Status2__",
@@ -142,7 +142,7 @@
 {"uid":"840a0671-4afa-4f87-9f3f-12c252b30ca0","kind":"FirstDeal","status":"Status2__","remark":"Status changed to Status2 by CLIENT2","parameters":[{"key":"DocNumber","value":"1"},{"key":"DocDate","value":"11.02.2020"},{"key":"DocSumma","value":"20022"},{"key":"PaymentDate","value":"15.03.2020"}],"parties":[{"key":"CLIENT1","role":"Role1"},{"key":"CLIENT2","role":"Role2"}],"files":[],"history":[{"status":"Status1__","party":{"key":"CLIENT1","role":"Role1"},"remark":"Status changed to Status1 by CLIENT1","version":2},{"status":"Status2__","party":{"key":"CLIENT2","role":"Role2"},"remark":"Status changed to Status2 by CLIENT2","version":3}],"statusMap":[]}
 
 ## 6. На узле PrivEth-1 переключаем статус сделки в Closed
-Используется вызов POST-метода **/api/deals/setstatus**. В качестве данных запроса указывается json-спецификация сделки, в нашем случае:
+Используется вызов POST-метода **/api/deals/setstatus**. В качестве данных запроса указывается json-спецификация нового состояния сделки, в нашем случае:
 {
   "dealUid": "[UID]",
   "status": "Closed___",
