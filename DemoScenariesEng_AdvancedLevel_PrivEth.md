@@ -12,7 +12,7 @@ This scenario is executed in the **Private Ethereum (PrivEth)** cluster.
 * `Client2 (Role2) - PrivEth-2 node`
 * `Client3 (Role3) - PrivEth-3 node`
 
-Before running the scenario it is recommended to create test files `Status-1-1.dat, Status-2-1.dat, Status-2-2.dat` on the local computer. Although there are no technical limitations on file size, it is recommended to use files up to `100 Kb` to speed up the demo scenario.
+> Before running the scenario it is recommended to create test files `Status-1-1.dat, Status-2-1.dat, Status-2-2.dat` on the local computer. Although there are no technical limitations on file size, it is recommended to use files up to `100 Kb` to speed up the demo scenario.
 
 ### A pre-installed smart contract with the AdvancedDeal deal type is used, with the next status map:
 * `New      -> Status-1 -> Role1`
@@ -267,7 +267,7 @@ We do the same procedure as step [2], except that before changing the deal statu
 
 <table>
   <tr>
-    <th>Example call (for Client2) </th>
+    <th>Example call </th>
     <th>Example answer</th>
   </tr>
   <tr>
@@ -298,9 +298,9 @@ It should be noted that each file is bound not only to some status, but also to 
 ## 6. `Client2` tries to switch the deal status to `Status-4` (status that does not exist in the status map)
 This and the next step demonstrates the action of blocking mechanisms that prohibit changing the status of a deal violating the status map assigned to the deal. 
 
-The status map is contained in the description of the deal in the "statusMap" collection. It consists of a set of entries declaring from which status (field **\"status\"**) the switching is allowed (field **\"statusNext\"**) and which role (field **role**) the participant of the deal should have to make this action. If the attempt is made to switch to an unauthorized status or by participant without required rights it will be rejected.
+The status map is contained in the description of the deal in the **\"statusMap\"** collection. It consists of a set of entries declaring from which status (field **\"status\"**) the switching is allowed (field **\"statusNext\"**) and which role (field **role**) the participant of the deal should have to make this action. If the attempt is made to switch to an unauthorized status or by participant without required rights it will be rejected.
 
-The mechanism has two levels of action:
+### The mechanism has two levels of action:
 * the first level is performed by platform applications that control the `setStatus` operation and generate the corresponding message when trying to set an incorrect status
 * the second layer is implemented directly in the smart-contract of the deal and it blocks changes attempts at the level of technical transactions of the DLT platform.
  
@@ -308,7 +308,7 @@ Let's try to switch the deal status to `Status-4`, which is not included in the 
 
 <table>
   <tr>
-    <th>Example call (for Client2) </th>
+    <th>Example call </th>
     <th>Example answer</th>
   </tr>
   <tr>
@@ -357,7 +357,7 @@ To make sure that no changes to the deal have occurred, you can monitor the deal
 ```
 <table>
   <tr>
-    <th>Example call (for Client2) </th>
+    <th>Example call </th>
     <th>Example answer</th>
   </tr>
   <tr>
@@ -457,7 +457,7 @@ Similar to step [3], we get the change event and the state of the deal.
 
 ## 12. `Client1` or `Client3` switches the deal status to `Closed`
 `POST` method call `/api/deals/setstatus` is used. The json-specification of the new state of the deal is specified as the request data, in our case depending on the participant switching it:
- * to be switched by Client1: 
+ * to be switched by `Client1`: 
 ```
 {
   "dealUid": "[UID]",
@@ -466,7 +466,7 @@ Similar to step [3], we get the change event and the state of the deal.
   "parameters": []
 }
 ```
-* to be switched by Client3: 
+* to be switched by `Client3`: 
 ```
 {
   "dealUid": "[UID]",
@@ -478,7 +478,7 @@ Similar to step [3], we get the change event and the state of the deal.
 
 <table>
   <tr>
-    <th>Example call for Client2 </th>
+    <th>Example call for Client1 </th>
     <th>Example answer</th>
   </tr>
   <tr>
