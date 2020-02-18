@@ -4,7 +4,7 @@ This scenario is executed in the **Private Ethereum (PrivEth)** cluster.
 
 The script demonstrates the distribution of the deal by nodes and switching the deal status. 
 
-A pre-installed smart contract with the `FirstDeal` deal type is used (without a transition map). 
+A pre-installed smart contract with the `FirstDeal` deal type is used (without a status map). 
 
 ### The scenario involves consistent execution of the following steps:
 1. A deal with `DocNumber, DocDate, DocSumma` attributes is created on the `PrivEth-1` node
@@ -284,7 +284,8 @@ A pre-installed smart contract with the `FirstDeal` deal type is used (without a
     <td>
          curl -X GET "http://democlient1.kekker.com/api/deals/840a0671-4afa-4f87-9f3f-12c252bXXXXX" -H "accept: text/plain" -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZXXXXX" -H "channel: Demo"
     </td>
-    <td><pre>
+    <td> On the <strong>PrivEth-1, PrivEth-2</strong> the answer is
+<pre>
 {
   "uid": "840a0671-4afa-4f87-9f3f-12c252XXXXX",
   "kind": "FirstDeal",
