@@ -1,8 +1,8 @@
 # Advanced Level Scenario
 
-This scenario is executed in the **Private Ethereum (PrivEth)** cluster.
+This is a **Private Ethereum (PrivEth)** cluster scenario.
 
-### In addition to the functionality of the  Getting Started scenario, it demonstrates: 
+In addition to the functionality of the  Getting Started scenario, it demonstrates: 
 * file transfer 
 * status update control according to the status map
 * deal status monitoring
