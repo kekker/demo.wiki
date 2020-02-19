@@ -2,9 +2,9 @@
 
 This scenario is executed in the **Private Ethereum (PrivEth)** cluster.
 
-The script demonstrates the distribution of the deal by nodes and switching the deal status. 
+Here you will see how Kekker creates a deal and distributes it across the nodes. Then you can try switching the deal status from one to another and test how Kekker prevents unauthorized transitions. 
 
-A pre-installed smart contract with the `FirstDeal` deal type is used (without a status map). 
+We already prepared a smart contract (`FirstDeal`) for you. It has a pre-installed status map for simplicity. Later you can try to set a status map on your own.
 
 ### The scenario involves consistent execution of the following steps:
 1. A deal with `DocNumber, DocDate, DocSumma` attributes is created on the `PrivEth-1` node
