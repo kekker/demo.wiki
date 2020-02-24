@@ -1,4 +1,4 @@
-# Gettig Started scenario
+# Getting Started scenario
 
 This scenario is executed in the **Private Ethereum (PrivEth)** cluster.
 
