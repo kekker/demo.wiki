@@ -21,68 +21,40 @@
 > **ВНИМАНИЕ!** В запросах в заголовке **CHANNEL**, **AUHORIZATION** необходимо использовать полученный Вами при регистрации персональный идентификатор. Это позволит не мешать одновременной работе нескольких пользователей, а также облегчит работу службы Технической поддержки при возникновении у Вас каких-либо вопросов. В примерах запросов используется персональный идентификатор Demo.
 
 ## 1. Создание сделки
-### Создание сделки состоит из следующих шагов:
-* Проверка отсутствия сделки на других узлах (этот шаг носит чисто демонстрационный характер, дабы убедится, что сделки нигде "заранее" нет и ее репликация произойдет только после создания)
-* Собственно создание сделки
 
-### Получение идентификатора сделки
-Используется вызов `GET`-метода `/api/uid`. Метод возвращает `GUID`, который может быть однократно использован для создания сделки
-
-<table>
-  <tr>
-    <th>Пример вызова</th>
-    <th>Пример ответа</th>
-  </tr>
-  <tr>
-    <td>
-         curl -X GET "http://democlient1.kekker.com/api/uid" -H "accept: text/plain" -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZXXXXX" -H "channel: Demo"
-    </td>
-    <td>"840a0671-4afa-4f87-9f3f-12c252bXXXXX"</td>
-  </tr>
-</table>
-
-### Проверка отсутствия сделки
-Используется вызов `GET`-метода `/api/deals/{UID}`. Где `{UID}` - идентификатор сделки, например, полученный на предыдущем шаге
-
-<table>
-  <tr>
-    <th>Пример вызовов (отличие в URL узла) </th>
-    <th>Пример ответа</th>
-  </tr>
-  <tr>
-    <td>
-         curl -X GET "http://democlient1.kekker.com/api/deals/840a0671-4afa-4f87-9f3f-12c252bXXXXX" -H "accept: text/plain" -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZXXXXX" -H "channel: Demo"
-    </td>
-    <td> { "ErrorMessage": "Deal not found" }</td>
-  </tr>
-  <tr>
-    <td>
-         curl -X GET "http://democlient2.kekker.com/api/deals/840a0671-4afa-4f87-9f3f-12c252bXXXXX" -H "accept: text/plain" -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZXXXXX" -H "channel: Demo"
-    </td>
-    <td> </td>
-  </tr>
-  <tr>
-    <td>
-         curl -X GET "http://democlient3.kekker.com/api/deals/840a0671-4afa-4f87-9f3f-12c252bXXXXX" -H "accept: text/plain" -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZXXXXX" -H "channel: Demo"
-    </td>
-    <td> </td>
-  </tr>
-</table>
-
-### Создание сделки
 Используется вызов `POST`-метода `/api/deals/`. В качестве данных запроса указывается json-спецификация сделки, в нашем случае:
 ```
 {
-  "dealUid": "[UID]",
+  "dealUid": null,
   "kind": "FirstDeal",
-  "parties": [  {  "key": "CLIENT1", "role": "Role1" },
-                {  "key": "ClIENT2", "role": "Role2" }
-             ],
-  "parameters": [  { "key": "DocNumber",  "value": "1"          },
-                   { "key": "DocDate",    "value": "11.02.2020" },
-                   { "key": "DocSumma",   "value": "10000"      }
-                ],
-  "parentDealUid": null
+  "parties": [
+    {
+      "key": "CLIENT2",
+      "role": "Seller"
+    },
+    {
+      "key": "CLIENT1",
+      "role": "Buyer"
+    }
+  ],
+  "parameters": [
+    {
+      "key": "DocNumber",
+      "value": "123"
+    },
+    {
+      "key": "Item",
+      "value": "Pepper"
+    },
+    {
+      "key": "DeliveryDate",
+      "value": "2020-08-08"
+    },
+    {
+      "key": "Quantity",
+      "value": "10"
+    }
+  ],
 }
 ```
 <table>
@@ -92,9 +64,44 @@
   </tr>
   <tr>
     <td>
-         curl -X POST "http://democlient1.kekker.com/api/deals" -H "accept: text/plain" -H "Content-Type: application/json-patch+json" -H "Authorization: Basic S2Vra2VyVXNlcjp6RGZXXXXX" -H "channel: Demo" -d "{ \"dealUid\": \"840a0671-4afa-4f87-9f3f-12c252bXXXXX\", \"kind\": \"FirstDeal\", \"parties\": [ { \"key\": \"CLIENT1\", \"role\": \"Role1\" } ,{ \"key\": \"CLIENT2\", \"role\": \"Role2\" } ], \"parameters\": [ { \"key\": \"DocNumber\", \"value\": \"1\" },{ \"key\": \"DocDate\", \"value\": \"11.02.2020\" },{ \"key\": \"DocSumma\", \"value\": \"10000\" } ], \"parentDealUid\": null}"
+curl --request POST 'http://democlient1.kekker.com/api/deals' 
+--header 'Content-Type: application/json' 
+--header 'Channel: Demo' 
+--header 'Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz' 
+--data-raw '{
+  "dealUid": null,
+  "kind": "FirstDeal",
+  "parties": [
+    {
+      "key": "CLIENT2",
+      "role": "Seller"
+    },
+    {
+      "key": "CLIENT1",
+      "role": "Buyer"
+    }
+  ],
+  "parameters": [
+    {
+      "key": "DocNumber",
+      "value": "123"
+    },
+    {
+      "key": "Item",
+      "value": "Pepper"
+    },
+    {
+      "key": "DeliveryDate",
+      "value": "2020-08-08"
+    },
+    {
+      "key": "Quantity",
+      "value": "10"
+    }
+  ],
+}'
     </td>
-    <td>Если всё хорошо - ответ пустой.</td>
+    <td>Если всё хорошо - код ответа 200. В теле ответа прийдет идентификатор сделки [UID]</td>
   </tr>
 </table>
 
