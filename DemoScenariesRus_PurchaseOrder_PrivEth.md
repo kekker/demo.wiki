@@ -112,6 +112,72 @@
 
 > Перед выполнением запросов лучше выдержать паузу в 5-6 минут после шага [1]
 
+<table>
+  <tr>
+    <th>Пример вызовов (отличие в URL узла) </th>
+    <th>Пример ответа  </th>
+  </tr>
+  <tr>
+    <td><pre>
+curl --request GET 'http://democlient1.kekker.com/api/deals/{UID}
+--header 'Channel: Demo'
+--header 'Accept: application/json' 
+--header 'Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz' 
+    </pre></td>
+    <td>
+<pre>
+{
+    "uid": "2adc2d34-3992-4438-81e8-7c535aa38651",
+    "kind": "FirstDeal",
+    "status": "$Initiated",
+    "remark": "",
+    "parameters": [
+        {
+            "key": "DocNumber",
+            "value": "123"
+        },
+        {
+            "key": "Item",
+            "value": "Pepper"
+        },
+        {
+            "key": "DeliveryDate",
+            "value": "2020-08-08"
+        },
+        {
+            "key": "Quantity",
+            "value": "10"
+        }
+    ],
+    "parties": [
+        {
+            "key": "CLIENT2",
+            "role": "Seller"
+        },
+        {
+            "key": "CLIENT1",
+            "role": "Buyer"
+        }
+    ],
+    "files": [],
+    "history": [],
+    "statusMap": []
+}
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td><pre>
+curl --request GET 'http://democlient1.kekker.com/api/deals/{UID}
+--header 'Channel: Demo'
+--header 'Accept: application/json' 
+--header 'Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz' 
+    </pre></td>
+    <td>
+    </td>
+  </tr>
+</table>
+
 ## 3. На узле `PrivEth-1` переключаем статус сделки в `Issued`
 
 Используется вызов `POST`-метода `/api/deals/setstatus`. В качестве данных запроса указывается json-спецификация нового состояния сделки, в нашем случае:
@@ -147,6 +213,88 @@ curl --request POST 'http://democlient1.kekker.com/api/deals/setstatus'
     <td>Если всё хорошо - код ответа 200. Тело ответа пустое.</td>
   </tr>
 </table>
+
+## 4. Убеждаемся в смене статуса сделки на узлах `PrivEth-1`, `PrivEth-2`
+Используется вызов `GET`-метода `/api/deals/{UID}`. Где `{UID}` - идентификатор нашей сделки
+
+> Перед выполнением запросов лучше выдержать паузу в 1-2 минут после шага [4]
+
+<table>
+  <tr>
+    <th>Пример вызовов (отличие в URL узла) </th>
+    <th>Пример ответа (проверяем status и parameters)  </th>
+  </tr>
+  <tr>
+    <td><pre>
+curl --request GET 'http://democlient1.kekker.com/api/deals/{UID}
+--header 'Channel: Demo'
+--header 'Accept: application/json' 
+--header 'Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz' 
+    </pre></td>
+    <td>
+<pre>
+{
+    "uid": "2adc2d34-3992-4438-81e8-7c535aa38651",
+    "kind": "FirstDeal",
+    "status": "Issued___",
+    "remark": "1",
+    "parameters": [
+        {
+            "key": "DocNumber",
+            "value": "123"
+        },
+        {
+            "key": "Item",
+            "value": "Pepper"
+        },
+        {
+            "key": "DeliveryDate",
+            "value": "2020-08-08"
+        },
+        {
+            "key": "Quantity",
+            "value": "10"
+        }
+    ],
+    "parties": [
+        {
+            "key": "CLIENT2",
+            "role": "Seller"
+        },
+        {
+            "key": "CLIENT1",
+            "role": "Buyer"
+        }
+    ],
+    "files": [],
+    "history": [
+        {
+            "status": "Issued___",
+            "party": {
+                "key": "CLIENT1",
+                "role": "Buyer"
+            },
+            "remark": "1",
+            "version": 2
+        }
+    ],
+    "statusMap": []
+}
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td><pre>
+curl --request GET 'http://democlient2.kekker.com/api/deals/{UID}
+--header 'Channel: Demo'
+--header 'Accept: application/json' 
+--header 'Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz' 
+    </pre></td>
+    <td>
+    </td>
+  </tr>
+</table>
+
 
 ## 5. На узле `PrivEth-2` переключаем статус сделки в `Adjusted`, добавляем атрибут `PaymentDate` и изменяем атрибут `DeliveryDate`
 
@@ -202,6 +350,100 @@ curl --request POST 'http://democlient2.kekker.com/api/deals/setstatus'
   </tr>
 </table>
 
+## 6. Убеждаемся в смене статуса сделки на узлах `PrivEth-1`, `PrivEth-2`
+Используется вызов `GET`-метода `/api/deals/{UID}`. Где `{UID}` - идентификатор нашей сделки
+
+> Перед выполнением запросов лучше выдержать паузу в 1-2 минут после шага [5]
+
+<table>
+  <tr>
+    <th>Пример вызовов (отличие в URL узла) </th>
+    <th>Пример ответа (проверяем status и parameters)  </th>
+  </tr>
+  <tr>
+    <td><pre>
+curl --request GET 'http://democlient1.kekker.com/api/deals/{UID}
+--header 'Channel: Demo'
+--header 'Accept: application/json' 
+--header 'Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz' 
+    </pre></td>
+    <td>
+<pre>
+{
+    "uid": "2adc2d34-3992-4438-81e8-7c535aa38651",
+    "kind": "FirstDeal",
+    "status": "Adjusted_",
+    "remark": "2",
+    "parameters": [
+        {
+            "key": "DocNumber",
+            "value": "123"
+        },
+        {
+            "key": "Item",
+            "value": "Pepper"
+        },
+        {
+            "key": "DeliveryDate",
+            "value": "2020-08-09"
+        },
+        {
+            "key": "Quantity",
+            "value": "10"
+        },
+        {
+            "key": "PaymentDate",
+            "value": "2020-01-02"
+        }
+    ],
+    "parties": [
+        {
+            "key": "CLIENT2",
+            "role": "Seller"
+        },
+        {
+            "key": "CLIENT1",
+            "role": "Buyer"
+        }
+    ],
+    "files": [],
+    "history": [
+        {
+            "status": "Issued___",
+            "party": {
+                "key": "CLIENT1",
+                "role": "Buyer"
+            },
+            "remark": "1",
+            "version": 2
+        },
+        {
+            "status": "Adjusted_",
+            "party": {
+                "key": "CLIENT2",
+                "role": "Seller"
+            },
+            "remark": "2",
+            "version": 3
+        }
+    ],
+    "statusMap": []
+}
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td><pre>
+curl --request GET 'http://democlient2.kekker.com/api/deals/{UID}
+--header 'Channel: Demo'
+--header 'Accept: application/json' 
+--header 'Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz' 
+    </pre></td>
+    <td>
+    </td>
+  </tr>
+</table>
+
 ## 7. На узле `PrivEth-1` переключаем статус сделки в `Ordered`
 
 Используется вызов `POST`-метода `/api/deals/setstatus`. В качестве данных запроса указывается json-спецификация нового состояния сделки, в нашем случае:
@@ -236,5 +478,108 @@ curl --request POST 'http://democlient1.kekker.com/api/deals/setstatus'
       </pre>
     </td>
     <td>Если всё хорошо - код ответа 200. Тело ответа пустое.</td>
+  </tr>
+</table>
+
+## 8. Убеждаемся в смене статуса сделки на узлах `PrivEth-1`, `PrivEth-2`
+Используется вызов `GET`-метода `/api/deals/{UID}`. Где `{UID}` - идентификатор нашей сделки
+
+> Перед выполнением запросов лучше выдержать паузу в 1-2 минут после шага [7]
+
+<table>
+  <tr>
+    <th>Пример вызовов (отличие в URL узла) </th>
+    <th>Пример ответа (проверяем status и parameters)  </th>
+  </tr>
+  <tr>
+    <td><pre>
+curl --request GET 'http://democlient1.kekker.com/api/deals/{UID}
+--header 'Channel: Demo'
+--header 'Accept: application/json' 
+--header 'Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz' 
+    </pre></td>
+    <td>
+<pre>
+{
+    "uid": "2adc2d34-3992-4438-81e8-7c535aa38651",
+    "kind": "FirstDeal",
+    "status": "Ordered__",
+    "remark": "3",
+    "parameters": [
+        {
+            "key": "DocNumber",
+            "value": "123"
+        },
+        {
+            "key": "Item",
+            "value": "Pepper"
+        },
+        {
+            "key": "DeliveryDate",
+            "value": "2020-08-09"
+        },
+        {
+            "key": "Quantity",
+            "value": "10"
+        },
+        {
+            "key": "PaymentDate",
+            "value": "2020-01-02"
+        }
+    ],
+    "parties": [
+        {
+            "key": "CLIENT2",
+            "role": "Seller"
+        },
+        {
+            "key": "CLIENT1",
+            "role": "Buyer"
+        }
+    ],
+    "files": [],
+    "history": [
+        {
+            "status": "Issued___",
+            "party": {
+                "key": "CLIENT1",
+                "role": "Buyer"
+            },
+            "remark": "1",
+            "version": 2
+        },
+        {
+            "status": "Adjusted_",
+            "party": {
+                "key": "CLIENT2",
+                "role": "Seller"
+            },
+            "remark": "2",
+            "version": 3
+        },
+        {
+            "status": "Ordered__",
+            "party": {
+                "key": "CLIENT1",
+                "role": "Buyer"
+            },
+            "remark": "3",
+            "version": 4
+        }
+    ],
+    "statusMap": []
+}
+</pre>
+    </td>
+  </tr>
+  <tr>
+    <td><pre>
+curl --request GET 'http://democlient2.kekker.com/api/deals/{UID}
+--header 'Channel: Demo'
+--header 'Accept: application/json' 
+--header 'Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz' 
+    </pre></td>
+    <td>
+    </td>
   </tr>
 </table>
