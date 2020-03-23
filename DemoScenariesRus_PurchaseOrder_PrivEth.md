@@ -64,7 +64,7 @@
   </tr>
   <tr>
     <td>
-curl --request POST 'http://democlient1.kekker.com/api/deals' 
+```curl --request POST 'http://democlient1.kekker.com/api/deals' 
 --header 'Content-Type: application/json' 
 --header 'Channel: Demo' 
 --header 'Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz' 
@@ -98,8 +98,8 @@ curl --request POST 'http://democlient1.kekker.com/api/deals'
       "key": "Quantity",
       "value": "10"
     }
-  ],
-}'
+  ]
+}```
     </td>
     <td>Если всё хорошо - код ответа 200. В теле ответа прийдет идентификатор сделки [UID]</td>
   </tr>
