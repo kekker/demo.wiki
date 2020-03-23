@@ -54,7 +54,7 @@
       "key": "Quantity",
       "value": "10"
     }
-  ],
+  ]
 }
 ```
 <table>
@@ -64,7 +64,8 @@
   </tr>
   <tr>
     <td>
-```curl --request POST 'http://democlient1.kekker.com/api/deals' 
+<pre>
+  curl --request POST 'http://democlient1.kekker.com/api/deals' 
 --header 'Content-Type: application/json' 
 --header 'Channel: Demo' 
 --header 'Authorization: Basic S2Vra2VyVXNlcjp6RGZqbTMz' 
@@ -99,8 +100,141 @@
       "value": "10"
     }
   ]
-}```
+}'
+</pre>
     </td>
     <td>Если всё хорошо - код ответа 200. В теле ответа прийдет идентификатор сделки [UID]</td>
+  </tr>
+</table>
+
+## 2. Убеждаемся в приходе сделки на узлы `PrivEth-1`, `PrivEth-2`
+Используется вызов `GET`-метода `/api/deals/{UID}`. Где `{UID}` - идентификатор нашей сделки
+
+> Перед выполнением запросов лучше выдержать паузу в 5-6 минут после шага [1]
+
+## 3. На узле `PrivEth-1` переключаем статус сделки в `Issued`
+
+Используется вызов `POST`-метода `/api/deals/setstatus`. В качестве данных запроса указывается json-спецификация нового состояния сделки, в нашем случае:
+
+```
+{
+  "dealUid": "{UID}",
+  "status": "Issued___",
+  "remark": null,
+  "parameters": []
+}
+```
+<table>
+  <tr>
+    <th>Пример вызова</th>
+    <th>Пример ответа</th>
+  </tr>
+  <tr>
+    <td>
+      <pre>
+curl --request POST 'http://democlient1.kekker.com/api/deals/setstatus' 
+--header 'Content-Type: application/json' 
+--header 'Channel: Demo' 
+--header 'Accept: application/json' 
+--data-raw '{
+  "dealUid": "{UID}",
+  "status": "Issued___",
+  "remark": null,
+  "parameters": []
+}'
+      </pre>
+    </td>
+    <td>Если всё хорошо - код ответа 200. Тело ответа пустое.</td>
+  </tr>
+</table>
+
+## 5. На узле `PrivEth-2` переключаем статус сделки в `Adjusted`, добавляем атрибут `PaymentDate` и изменяем атрибут `DeliveryDate`
+
+Используется вызов `POST`-метода `/api/deals/setstatus`. В качестве данных запроса указывается json-спецификация нового состояния сделки, в нашем случае:
+
+```
+{
+  "dealUid": "{UID}",
+  "status": "Adjusted_",
+  "remark": "2",
+  "parameters": [
+  	{
+      "key": "PaymentDate",
+      "value": "2020-01-02"
+    },
+    {
+      "key": "DeliveryDate",
+      "value": "2020-08-09"
+    }
+  	]
+}
+```
+<table>
+  <tr>
+    <th>Пример вызова</th>
+    <th>Пример ответа</th>
+  </tr>
+  <tr>
+    <td>
+      <pre>
+curl --request POST 'http://democlient2.kekker.com/api/deals/setstatus' 
+--header 'Content-Type: application/json' 
+--header 'Channel: Demo' 
+--header 'Accept: application/json' 
+--data-raw '{
+  "dealUid": {UID},
+  "status": "Adjusted_",
+  "remark": null,
+  "parameters": [
+  	{
+      "key": "PaymentDate",
+      "value": "2020-01-02"
+    },
+    {
+      "key": "DeliveryDate",
+      "value": "2020-08-09"
+    }
+  	]
+}'
+      </pre>
+    </td>
+    <td>Если всё хорошо - код ответа 200. Тело ответа пустое.</td>
+  </tr>
+</table>
+
+## 7. На узле `PrivEth-1` переключаем статус сделки в `Ordered`
+
+Используется вызов `POST`-метода `/api/deals/setstatus`. В качестве данных запроса указывается json-спецификация нового состояния сделки, в нашем случае:
+
+```
+{
+  "dealUid": {UID},
+  "status": "Ordered__",
+  "remark": null,
+  "parameters": []
+}
+```
+
+<table>
+  <tr>
+    <th>Пример вызова</th>
+    <th>Пример ответа</th>
+  </tr>
+  <tr>
+    <td>
+      <pre>
+curl --request POST 'http://democlient1.kekker.com/api/deals/setstatus' 
+--header 'Content-Type: application/json' 
+--header 'Channel: Demo' 
+--header 'Accept: application/json' 
+--data-raw '{
+  "dealUid": "856b6bb4-3a72-4e81-b34d-33966e46b268",
+  "status": "Ordered__",
+  "remark": null,
+  "parameters": []
+}'
+      </pre>
+    </td>
+    <td>Если всё хорошо - код ответа 200. Тело ответа пустое.</td>
   </tr>
 </table>
