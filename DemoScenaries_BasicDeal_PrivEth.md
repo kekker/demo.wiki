@@ -107,6 +107,35 @@ curl
 
 #### Response example (check status)
 ```json
-
+{
+    "uid": "6e4c83cc-874a-41c5-b416-a796ba7b95fb",
+    "kind": "FirstDeal",
+    "status": "Created",
+    "remark": "",
+    "parameters": [],
+    "parties": [
+        {
+            "key": "CLIENT1",
+            "role": "Sender"
+        },
+        {
+            "key": "CLIENT2",
+            "role": "Reciever"
+        }
+    ],
+    "files": [],
+    "history": [
+        {
+            "status": "Created",
+            "party": {
+                "key": "CLIENT1",
+                "role": "Sender"
+            },
+            "remark": "",
+            "version": 2
+        }
+    ],
+    "statusMap": []
+}
 ```
 
